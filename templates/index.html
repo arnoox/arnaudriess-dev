@@ -4,14 +4,15 @@
   <div class="wrap">
     <div>
       <div class="eyebrow">ISO 26262 · IEC 61508</div>
-      <h1>Rust for <em>safety-critical</em> embedded systems.</h1>
-      <p class="lede"><strong>Many functional safety projects now add Rust to existing C and C++ code.</strong>
-        I help teams do this well: consulting, training and development, from the first estimate to code on target.</p>
+      <h1>I audit <em>Rust&nbsp;↔&nbsp;C bindings.</em></h1>
+      <p class="lede"><strong>Many functional safety and mission critical related projects add Rust to existing C code.</strong>
+        The Rust compiler does not see the C side. The C compiler does not see the Rust side.
+        I audit and write these bindings and test them on target. You get evidence for an ISO 26262 or IEC 61508 safety case. The price is fixed before each step.</p>
       <div class="cta">
-        <a class="btn" href="#book-a-free-call">Book a free 30-minute call</a>
-        <a class="btn ghost" href="#services">Services</a>
+        <a class="btn" href="{{ get_url(path='@/rust-c-interop.md') }}">Fixed-price offer</a>
+        <a class="btn ghost" href="#book-a-free-call">Book a free 30-minute call</a>
       </div>
-      <p class="also"><a href="{{ get_url(path='@/blog/2026-11-25-rust-is-safe-stops-at-extern-c.md') }}">Blog: “Rust is safe” stops at extern "C" ⟶</a></p>
+      <p class="also"><a href="#services">Other work: Rust consulting, training, and development for safety projects ⟶</a></p>
       <p class="fine">Stuttgart, Germany, and worldwide · English, Deutsch, Français</p>
     </div>
 
@@ -31,6 +32,27 @@ extern "C" {
       </div>
       <div class="verdict"><span>✗</span><span><b>The build and the link give no warning.</b> C expects a <code>uint16_t</code>. Rust sends a <code>usize</code>. No compiler compares the two declarations.</span></div>
     </div>
+  </div>
+</section>
+
+<section id="rust-c-interop">
+  <div class="wrap">
+    <a class="offer" href="{{ get_url(path='@/rust-c-interop.md') }}">
+      <div class="offer-copy">
+        <div class="eyebrow">Fixed-price offer · Rust ↔ C interop</div>
+        <h3>Fixed-price audit of <em>Rust and C bindings</em></h3>
+        <p>I audit an existing binding or write a new one. Then I test it on target. The price is fixed before each step.</p>
+      </div>
+      <ol class="offer-steps" aria-label="Process">
+        <li><span>01</span>Binding Assessment</li>
+        <li><span>02</span>Audit or Build</li>
+        <li><span>03</span>Optional: fixes, target qualification, subscription</li>
+      </ol>
+      <div class="offer-foot">
+        <span class="offer-price">Start: Binding Assessment · €{{ config.extra.prices.assessment | num_format }} fixed. After it, you decide.</span>
+        <span class="offer-cta">See how it works ⟶</span>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -54,9 +76,9 @@ extern "C" {
 <section id="services">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow">Services</div>
-      <h2>Rust in functional safety projects</h2>
-      <p class="lede">From the first estimate to code on target. For teams that add Rust to C and C++ code under ISO 26262 or IEC 61508.</p>
+      <div class="eyebrow">More than interop</div>
+      <h2>Other Rust work in safety projects</h2>
+      <p class="lede">My focus is the Rust and C boundary. I also do other Rust work in functional safety projects.</p>
     </div>
     <div class="grid3">
       <div class="card">
@@ -75,7 +97,7 @@ extern "C" {
       <div class="card">
         <div class="card-top"><span class="ico-tile">{{ <icon name="code" /> }}</span><span class="num">03</span></div>
         <h3>Development</h3>
-        <p>Rust code for production, ports from C and C++ to Rust, Rust ↔ C interfaces, and Rust in an existing toolchain.</p>
+        <p>Rust code for production, ports from C and C++ to Rust, and Rust in an existing toolchain.</p>
         <a class="arrow" href="#book-a-free-call">Discuss a project ⟶</a>
       </div>
     </div>

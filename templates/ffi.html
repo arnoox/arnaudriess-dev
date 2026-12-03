@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+{#- Draft: noindex and not in the sitemap until go-live. Linked from the header menu and the home page offer box. -#}
+{% block styles %}
+    <link rel="stylesheet" href="{{ get_url(path='assets/ffi.css') }}">
+{% endblock styles %}
+{% block main %}
+<div class="ffi">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Rust ↔ C interop · ISO 26262 · IEC 61508</div>
+      <h1>Evidence for a <em>Rust and C binding.</em></h1>
+      <p class="lede">Evidence for an ISO 26262 or IEC 61508 safety case. It states what I examined, with which compiler,
+        and which risks remain open. The price is fixed before each step. CI checks show when the evidence is no longer valid.</p>
+      <div class="cta">
+        <a class="btn" href="#start">Send me your binding</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="fine">Start with a Binding Assessment, €{{ config.extra.prices.assessment | num_format }} fixed. Then you decide if you continue.</p>
+    </div>
+
+    <div class="diff" role="img" aria-label="Layout check: the C build and the Rust binding disagree on the size of a struct">
+      <div class="top"><span>layout check · mbedtls_ssl_config</span><span>finding F-03</span></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>field</th><th class="n">C offset</th><th class="n">Rust offset</th></tr></thead>
+          <tbody>
+            <tr><td>endpoint</td><td class="n">0</td><td class="n">0</td></tr>
+            <tr><td>f_rng</td><td class="n">8</td><td class="n">8</td></tr>
+            <tr><td>p_rng</td><td class="n">16</td><td class="n">16</td></tr>
+            <tr><td>ciphersuite_list</td><td class="n">24</td><td class="n">24</td></tr>
+            <tr class="bad"><td>max_tls_version</td><td class="n">40</td><td class="n">32</td></tr>
+            <tr class="bad"><td>sizeof(config)</td><td class="n">432</td><td class="n">424</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="verdict"><span>✗</span><span><b>Layout mismatch.</b> bindgen used a different config header than the C build. The code compiled and passed the lab tests. The layout was wrong.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">The problem</div>
+      <h2>A generated binding can compile and still be wrong.</h2>
+      <p class="lede">bindgen and cbindgen do the mechanical translation well. The errors occur where Rust and C make
+        different assumptions. No compiler compares these assumptions.</p>
+    </div>
+    <div class="grid3">
+      <div class="card bug"><div class="card-top"><span class="ico-tile">{{ <icon name="unlink" /> }}</span><code>use after free</code></div><h3>Ownership across the boundary</h3><p>Rust drops an object. The C side still holds a pointer to it.</p></div>
+      <div class="card bug"><div class="card-top"><span class="ico-tile">{{ <icon name="zap" /> }}</span><code>undefined behavior</code></div><h3>Panics into C</h3><p>A Rust callback panics and unwinds into C code. The C code was not compiled for unwinding.</p></div>
+      <div class="card bug"><div class="card-top"><span class="ico-tile">{{ <icon name="layout" /> }}</span><code>size mismatch</code></div><h3>Two views of one struct</h3><p>Different compiler flags or config headers give each side a different layout.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">How it works</div>
+      <h2>Two steps, fixed prices.</h2>
+      <p class="lede">The first step is small. The assessment gives the fixed price of the next steps.</p>
+    </div>
+    <ol class="flow">
+      <li class="node door">
+        <div class="node-id">{{ <icon name="search" /> }}<span class="num">01 · Start here</span><h3>Binding Assessment</h3></div>
+        <div class="node-text">
+          <p>Send me the crate, or the headers and the list of functions in use. Two working days later, I send the first risks and the fixed price for step 2.</p>
+          <p class="more">Then you decide. The assessment is not a commitment to continue.</p>
+        </div>
+        <div class="price">€{{ config.extra.prices.assessment | num_format }}</div>
+      </li>
+
+      <li class="node">
+        <div class="node-id">{{ <icon name="file-search" /> }}<span class="num">02</span><h3>Audit or Build</h3></div>
+        <div class="node-text">
+          <div class="svc">
+            <div><b class="with-ico">{{ <icon name="file-search" /> }}Audit</b><span>A binding exists. The report lists all findings, with a fixed price to fix each finding.</span></div>
+            <div><b class="with-ico">{{ <icon name="code" /> }}Build</b><span>No binding exists yet. I write it. It must pass the same checks as an audit. The report is included.</span></div>
+          </div>
+          <details class="prices">
+            <summary>See all prices</summary>
+            <table>
+              <thead><tr><th>Size</th><th>Surface points</th><th class="n">Audit</th></tr></thead>
+              <tbody>
+                <tr><td><b>S</b></td><td>≤ 60</td><td class="n">€{{ config.extra.prices.audit.s | num_format }}</td></tr>
+                <tr><td><b>M</b></td><td>≤ 150</td><td class="n">€{{ config.extra.prices.audit.m | num_format }}</td></tr>
+                <tr><td><b>L</b></td><td>≤ 300</td><td class="n">€{{ config.extra.prices.audit.l | num_format }}</td></tr>
+                <tr><td><b>XL</b></td><td>more, C++, several libraries</td><td class="n">on quote</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Build: on request. The assessment gives a fixed price for it.</p>
+            <p class="note">Each function that crosses the boundary counts. Callbacks, ownership transfer, and threads count more. The assessment gives the size. <a href="#surface-points">What is a surface point? ⟶</a></p>
+          </details>
+        </div>
+        <div class="price">from €{{ config.extra.prices.audit.s | num_format }}</div>
+      </li>
+
+      <li class="node next">
+        <div class="node-id">{{ <icon name="arrow" /> }}<span class="num">03 · Optional</span><h3>Continue with me</h3></div>
+        <div class="node-text">
+          <p>After step 2, you can stop or continue with me.</p>
+          <div class="opts">
+            <div><b class="with-ico">{{ <icon name="wrench" /> }}Fix</b><p>I fix the selected findings. Then I examine them again.</p><span class="price">fixed per finding, or all as one package</span></div>
+            <a href="#qualification"><b class="with-ico">{{ <icon name="cpu" /> }}Target qualification</b><p>I examine layout and ABI with the target compiler, flags, and hardware. I run the tests on this configuration.</p><span class="price">per target</span></a>
+            <a class="hl" href="#subscription"><b class="with-ico">{{ <icon name="refresh" /> }}Subscription</b><p>The team fixes the findings, and I examine the fixes. When libraries and compilers change, I keep the evidence valid.</p><span class="price">€{{ config.extra.prices.subscription | num_format }} / month · cancel any time</span></a>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="gate">
+  <div class="wrap two">
+    <div>
+      <div class="stack">
+        <div class="eyebrow with-ico">{{ <icon name="pipeline" /> }}Binding gate</div>
+        <h2>The checks run in CI.</h2>
+        <p class="lede">Each audit or build includes a binding gate for the pipeline. When the team generates
+          the binding again, the gate shows if it is still correct.</p>
+      </div>
+      <ul class="checks">
+        <li>Pinned bindgen or cbindgen version and configuration</li>
+        <li>Layout and ABI checks against the real C build</li>
+        <li>Rules that flag changes to callbacks, ownership, and <code>unsafe</code> code</li>
+        <li>Half-day handover. The team learns the reason for each check.</li>
+      </ul>
+    </div>
+    <div class="lights">
+      <div class="light"><span class="lamp g"></span><div><b>Green</b><span>All checks pass. Merge.</span></div></div>
+      <div class="light"><span class="lamp y"></span><div><b>Yellow</b><span>A high-risk area changed. Obey the rules, or send me the diff for review.</span></div></div>
+      <div class="light"><span class="lamp r"></span><div><b>Red</b><span>The scope changed, for example a new compiler or a new target. The configuration needs a new qualification.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="qualification">
+  <div class="wrap two">
+    <div>
+      <div class="stack">
+        <div class="eyebrow with-ico">{{ <icon name="cpu" /> }}Target qualification</div>
+        <h2>The evidence is valid for one configuration.</h2>
+        <p class="lede">Each report ends with a scope statement.
+          I qualify each target configuration separately.</p>
+      </div>
+      <div class="facts">
+        <div><b class="with-ico">{{ <icon name="sliders" /> }}Configuration</b><span>Compiler, version, flags and hardware</span></div>
+        <div><b class="with-ico">{{ <icon name="package" /> }}Customer supplies</b><span>Licenses and access to a board, local or remote. The fixed price starts when all items are available.</span></div>
+        <div><b class="with-ico">{{ <icon name="clock" /> }}Setup</b><span>Hourly, maximum two days</span></div>
+        <div><b class="with-ico">{{ <icon name="monitor" /> }}No board</b><span>I qualify on a simulator. The report states this.</span></div>
+      </div>
+    </div>
+    <pre class="scope"><span class="k">scope_statement:</span>
+  binding:   <span class="ok">nordwerk-mbedtls-sys 0.4.2</span>
+  headers:   sha256:9f3c…e71a
+  rustc:     1.86.0, opt-level=s, panic=abort
+  cc:        arm-none-eabi-gcc 13.2, -Os
+  config:    mbedtls_config_gw.h
+  target:    Cortex-M7 board, rev C
+  catalogue: hazard catalogue v1.0
+  <span class="k">result:</span>    <span class="ok">312/312 obligations discharged</span>
+  <span class="k">residual:</span>  2 manual findings, accepted by customer
+  <span class="k">assumes:</span>   4 assumptions of use, see report
+  <span class="k">valid for:</span> this configuration only</pre>
+  </div>
+</section>
+
+<section class="band" id="subscription">
+  <div class="wrap">
+    <div class="sub">
+      <div class="stack">
+        <div class="eyebrow with-ico">{{ <icon name="refresh" /> }}Subscription</div>
+        <h2>Re-checks and updates.</h2>
+        <p class="lede">Your team fixes the findings, and I examine the fixes. Later, libraries get security updates and compilers change.
+          €{{ config.extra.prices.subscription | num_format }} per month. Cancel at any time.</p>
+      </div>
+      <div>
+        <ul>
+          <li>Re-check of team fixes, maximum two rounds</li>
+          <li>A monthly call with me, the auditor of the binding</li>
+          <li>Answer in two working days or less</li>
+          <li>Review of every yellow change</li>
+          <li>Alerts on compiler bugs and Rust advisories that affect the binding</li>
+          <li>Binding gate kept current</li>
+        </ul>
+        <p class="not">Advice and review only. I quote code changes and new qualifications separately.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="example">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Example · fictional</div>
+      <h2>A year with an Mbed TLS binding.</h2>
+      <p class="lede">An automotive supplier develops a Rust gateway on Mbed TLS. The binding works in the lab. The safety assessor wants evidence.
+        Size: 140 surface points, M.</p>
+    </div>
+    <div class="story">
+      <div><span class="when">Weeks 1–5</span><b class="with-ico">{{ <icon name="search" /> }}Assessment, audit, fixes</b><p>11 findings, 3 critical. Fixed with the full fix package.</p></div>
+      <div><span class="when">Months 2–3</span><b class="with-ico">{{ <icon name="cpu" /> }}Qualification on target</b><p>The board arrived three weeks late. The fixed price did not change. The report went into the safety case.</p></div>
+      <div class="y"><span class="when">Month 4</span><b class="with-ico">{{ <icon name="alert" /> }}Library update</b><p>The gate turned yellow on one struct. Two hours of review. Their team made the fix.</p></div>
+      <div class="r"><span class="when">Month 7</span><b class="with-ico">{{ <icon name="refresh" /> }}New compiler</b><p>The gate turned red. New qualification at a fixed price. After one year, the evidence still agrees with the shipped binding.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="scope" class="band">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">What the evidence covers</div>
+      <h2>Scope of the evidence.</h2>
+      <p class="lede">I show two things. No safe Rust caller can cause undefined behavior through the binding.
+        No C contract is broken without a report. The behavior of the library is not in scope.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3 class="with-ico in">{{ <icon name="shield-check" /> }}In scope</h3>
+        <ul class="checks">
+          <li>The generated layer: pinned generator, configuration, layout and ABI</li>
+          <li>The <code>unsafe</code> wrapper: null, lifetimes, ownership, callbacks, panics, threads, error codes</li>
+          <li>The safe signatures that expose it</li>
+          <li>Both directions: bindgen (Rust calls C) and cbindgen (C calls Rust)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="with-ico out">{{ <icon name="shield-x" /> }}Out of scope</h3>
+        <ul class="checks out">
+          <li>Internals and functional correctness of the C or Rust library</li>
+          <li>The meaning of values, such as units and ranges, unless a wrong value causes undefined behavior</li>
+          <li>An idiomatic Rust API on top, as long as it has no <code>unsafe</code></li>
+          <li>Toolchain qualification, beyond the ABI checks on the target</li>
+          <li>The safety argument. The report is an input to it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <img class="photo" src="{{ get_url(path='assets/arnaud.jpg') }}" width="160" height="160" alt="Portrait of Arnaud Riess">
+    <div class="copy">
+      <div class="eyebrow">About me</div>
+      <h2>Arnaud Riess</h2>
+      <p>I am an independent consultant for safety-critical Rust. Before that, I worked more than 15 years with automotive C and C++.
+        This offer contains what I learned at the Rust and C boundary. More about me on the <a href="{{ get_url(path="/") }}">home page</a>.</p>
+      <div class="tags strong"><span>Embedded Rust</span><span>{{ <icon name="shield-check" /> }}ISO 26262</span><span>{{ <icon name="shield-check" /> }}IEC 61508</span><span>Rust ↔ C interop</span><span>bindgen / cbindgen</span><span>Formal verification</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions.</h2>
+    </div>
+    <div class="faq">
+      <details id="surface-points">
+        <summary>What is a surface point?</summary>
+        <p>Every function that crosses the boundary between Rust and C counts one point.
+          Things where Rust and C can disagree count more: callbacks, ownership that moves across, threads, unions,
+          and functions whose contract is unclear.</p>
+      </details>
+      <details>
+        <summary>How do I know my size before I pay?</summary>
+        <p>Not necessary. The assessment counts the points and gives the size and the fixed price.</p>
+      </details>
+      <details>
+        <summary>What if my binding grows during the audit?</summary>
+        <p>The price is fixed for the scope of the assessment. If the scope grows, I first give a fixed price for the added code.</p>
+      </details>
+      <details>
+        <summary>Do you need our whole source code?</summary>
+        <p>No. For the assessment, the crate is enough, or the headers plus the list of functions in use.</p>
+      </details>
+      <details>
+        <summary>Does this work when C calls Rust?</summary>
+        <p>Yes. For cbindgen, the risk is in the export shims: panics, null pointers, memory ownership, and the calling thread.
+          C callers get the contract written into the header.</p>
+      </details>
+      <details>
+        <summary>Our C headers are poorly documented. Is that a problem?</summary>
+        <p>No. I send one list of questions with a deadline. If a question has no answer, I assume the safe case and
+          write it in the report. A missing contract is a finding.</p>
+      </details>
+      <details>
+        <summary>Can you audit a binding you built yourself?</summary>
+        <p>Build and audit are separate work packages. My own code must pass the same checks.
+          If the integrity level needs an independent review, we agree on a second reviewer before the work starts.</p>
+      </details>
+      <details>
+        <summary>What if my team fixes the findings?</summary>
+        <p>The report is yours, and your team can fix the findings. With the subscription, I re-check the fixes, up to two rounds included.</p>
+      </details>
+      <details>
+        <summary>When does the subscription start?</summary>
+        <p>With the audit report, so that I can re-check the fixes right away. Cancel at any time.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="start">
+  <div class="wrap split">
+    <div>
+      <h2>Start with the assessment.</h2>
+      <p>Send the crate or the headers. Two working days later, you know the size class, the first risks, and the fixed price.
+        €{{ config.extra.prices.assessment | num_format }} fixed. Then you decide if you continue.</p>
+    </div>
+    <div class="mail">
+      <small>Book a call, or send your binding to</small>
+      <span class="addr">{{ <email /> }}</span>
+      <a class="btn" href="https://cal.com/{{ config.extra.cal_com_username }}">Book a free call</a>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+  // Open the FAQ entry a link points to, e.g. "What is a surface point?"
+  function openFromHash(){ const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; }
+  window.addEventListener('hashchange', openFromHash); openFromHash();
+</script>
+{% endblock main %}

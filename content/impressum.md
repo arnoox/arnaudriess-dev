@@ -1,5 +1,6 @@
 +++
 title = "Legal Notice / Impressum"
+description = "Legal notice (Impressum) of Arnaud Riess, Softwareentwicklung & Consulting, Eberdingen near Stuttgart."
 
 [extra]
 eyebrow = "Legal"

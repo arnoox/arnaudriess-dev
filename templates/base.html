@@ -1,22 +1,33 @@
-{#- SEO values, equivalent to what jekyll-seo-tag produced. -#}
+{#- SEO values. Home: config.title. Pages and sections: "<title> · <author>" (under ~60 characters). -#}
+{%- set home_url = config.base_url ~ "/" -%}
+{%- set seo_kind = "home" -%}
 {%- if page and page.title -%}
   {%- set seo_title = page.title -%}
-  {%- set full_title = page.title ~ " | " ~ config.title -%}
+  {%- set full_title = page.title ~ " · " ~ config.author -%}
   {%- set seo_url = page.permalink -%}
-  {%- set seo_type = "WebPage" -%}
+  {%- if page.date -%}{%- set seo_kind = "post" -%}{%- else -%}{%- set seo_kind = "page" -%}{%- endif -%}
 {%- elif page and page.extra.html_title -%}
   {%- set seo_title = page.extra.html_title -%}
   {%- set full_title = page.extra.html_title -%}
   {%- set seo_url = page.permalink -%}
-  {%- set seo_type = "WebPage" -%}
+  {%- set seo_kind = "page" -%}
+{%- elif section and section.path != "/" -%}
+  {%- set seo_title = section.title -%}
+  {%- set full_title = section.title ~ " · " ~ config.author -%}
+  {%- set seo_url = section.permalink -%}
+  {%- set seo_kind = "section" -%}
 {%- else -%}
   {%- set seo_title = config.title -%}
-  {%- set full_title = config.title ~ " | " ~ config.description -%}
-  {%- set seo_url = config.base_url ~ "/" -%}
-  {%- set seo_type = "WebSite" -%}
+  {%- set full_title = config.title -%}
+  {%- set seo_url = home_url -%}
 {%- endif -%}
-{%- if page and page.description -%}{%- set seo_desc = page.description -%}{%- else -%}{%- set seo_desc = config.description -%}{%- endif -%}
-{%- set og_image = get_url(path="assets/og.png") -%}
+{%- if page and page.description -%}{%- set seo_desc = page.description -%}
+{%- elif seo_kind == "section" and section.description -%}{%- set seo_desc = section.description -%}
+{%- else -%}{%- set seo_desc = config.description -%}{%- endif -%}
+{%- set og_image = get_url(path="assets/og-1200x630.png") -%}
+{%- set person_id = home_url ~ "#person" -%}
+{%- set linkedin = "https://www.linkedin.com/in/" ~ config.extra.linkedin_username -%}
+{%- set github = "https://github.com/" ~ config.extra.github_username -%}
 <!DOCTYPE html>
 <html lang="{{ lang or config.default_language }}">
 <head>
@@ -25,22 +36,51 @@
   <title>{{ full_title }}</title>
   <meta name="description" content="{{ seo_desc }}">
   <meta name="author" content="{{ config.author }}">
+  {%- block robots %}
   {%- if page and page.extra.noindex %}
   <meta name="robots" content="noindex, nofollow">
+  {%- else %}
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   {%- endif %}
+  {%- endblock robots %}
   <link rel="canonical" href="{{ seo_url }}">
   <meta property="og:title" content="{{ seo_title }}">
   <meta property="og:description" content="{{ seo_desc }}">
   <meta property="og:url" content="{{ seo_url }}">
-  <meta property="og:site_name" content="{{ config.title }}">
-  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.author }}">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="{{ og_image }}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Arnaud Riess, Safety-Critical Rust Consultant">
+  {%- if seo_kind == "post" %}
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="{{ page.date }}">
+  <meta property="article:modified_time" content="{{ page.updated or page.date }}">
+  <meta property="article:author" content="{{ linkedin }}">
+  {%- else %}
+  <meta property="og:type" content="website">
+  {%- endif %}
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ seo_title }}">
+  <meta name="twitter:description" content="{{ seo_desc }}">
   <meta name="twitter:image" content="{{ og_image }}">
+  <link rel="me" href="{{ linkedin }}">
+  <link rel="me" href="{{ github }}">
   <script type="application/ld+json">
-  {{ ({"@context": "https://schema.org", "@type": seo_type, "author": {"@type": "Person", "name": config.author}, "description": seo_desc, "headline": seo_title, "url": seo_url}) | json_encode | safe }}
+  {%- if seo_kind == "home" %}
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "@id": {{ (home_url ~ "#website") | json_encode | safe }}, "url": {{ home_url | json_encode | safe }}, "name": {{ config.author | json_encode | safe }}, "description": {{ config.description | json_encode | safe }}, "inLanguage": "en", "publisher": {"@id": {{ person_id | json_encode | safe }}}},
+    {"@type": "Person", "@id": {{ person_id | json_encode | safe }}, "name": {{ config.author | json_encode | safe }}, "url": {{ home_url | json_encode | safe }}, "jobTitle": "Safety-Critical Rust Consultant", "image": {{ get_url(path="assets/arnaud.jpg") | json_encode | safe }}, "sameAs": [{{ linkedin | json_encode | safe }}, {{ github | json_encode | safe }}], "knowsLanguage": ["en", "de", "fr"], "knowsAbout": ["Rust", "Embedded Rust", "Functional safety", "ISO 26262", "IEC 61508", "Rust and C interoperability", "AUTOSAR"], "address": {"@type": "PostalAddress", "addressLocality": "Stuttgart", "addressCountry": "DE"}},
+    {"@type": "ProfessionalService", "@id": {{ (home_url ~ "#service") | json_encode | safe }}, "name": {{ (config.author ~ ", Safety-Critical Rust Consulting") | json_encode | safe }}, "url": {{ home_url | json_encode | safe }}, "description": {{ config.description | json_encode | safe }}, "image": {{ og_image | json_encode | safe }}, "founder": {"@id": {{ person_id | json_encode | safe }}}, "areaServed": "Worldwide", "address": {"@type": "PostalAddress", "addressLocality": "Stuttgart", "addressCountry": "DE"}, "sameAs": [{{ linkedin | json_encode | safe }}], "serviceType": ["Rust consulting", "Rust training", "Rust development for functional safety"]}
+  ]}
+  {%- elif seo_kind == "post" %}
+  {"@context": "https://schema.org", "@type": "BlogPosting", "headline": {{ seo_title | json_encode | safe }}, "description": {{ seo_desc | json_encode | safe }}, "url": {{ seo_url | json_encode | safe }}, "mainEntityOfPage": {{ seo_url | json_encode | safe }}, "datePublished": {{ page.date | json_encode | safe }}, "dateModified": {{ (page.updated or page.date) | json_encode | safe }}, "inLanguage": "en", "image": {{ og_image | json_encode | safe }}, "wordCount": {{ page.word_count }}, "author": {"@type": "Person", "@id": {{ person_id | json_encode | safe }}, "name": {{ config.author | json_encode | safe }}, "url": {{ home_url | json_encode | safe }}}, "publisher": {"@type": "Person", "@id": {{ person_id | json_encode | safe }}, "name": {{ config.author | json_encode | safe }}}, "isPartOf": {"@type": "Blog", "@id": {{ get_url(path="@/blog/_index.md") | json_encode | safe }}}}
+  {%- elif seo_kind == "section" %}
+  {"@context": "https://schema.org", "@type": "Blog", "@id": {{ seo_url | json_encode | safe }}, "url": {{ seo_url | json_encode | safe }}, "name": {{ seo_title | json_encode | safe }}, "description": {{ seo_desc | json_encode | safe }}, "inLanguage": "en", "author": {"@type": "Person", "@id": {{ person_id | json_encode | safe }}, "name": {{ config.author | json_encode | safe }}}}
+  {%- else %}
+  {"@context": "https://schema.org", "@type": "WebPage", "url": {{ seo_url | json_encode | safe }}, "name": {{ seo_title | json_encode | safe }}, "description": {{ seo_desc | json_encode | safe }}, "inLanguage": "en", "author": {"@type": "Person", "@id": {{ person_id | json_encode | safe }}, "name": {{ config.author | json_encode | safe }}}}
+  {%- endif %}
   </script>
   <meta name="theme-color" content="#F6F4F3">
   <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">

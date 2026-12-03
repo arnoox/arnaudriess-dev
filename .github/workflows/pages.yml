@@ -32,6 +32,25 @@ jobs:
         run: zola check --skip-external-links
       - name: Build
         run: zola build
+      # Hidden preview of the Binding Audit specialization (branch "binding-audit"), not linked anywhere.
+      - name: Checkout binding-audit branch
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: binding-audit
+          path: binding-audit-src
+      - name: Build binding-audit preview
+        if: github.event_name != 'pull_request'
+        env:
+          PREVIEW_DIR: preview-fa097ef96557
+        run: |
+          cd binding-audit-src
+          zola build --base-url "https://arnaudriess.dev/${PREVIEW_DIR}" \
+            --output-dir "../public/${PREVIEW_DIR}" --force
+          cd "../public/${PREVIEW_DIR}"
+          rm -f sitemap.xml robots.txt
+          find . -name '*.html' -exec sed -i \
+            's|<head>|<head><meta name="robots" content="noindex, nofollow">|' {} +
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

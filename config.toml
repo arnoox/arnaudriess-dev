@@ -1,6 +1,6 @@
 base_url = "https://arnaudriess.dev"
-title = "Arnaud Riess - Safety-Critical Rust Consultant"
-description = "Consulting, training and development for embedded and safety-critical Rust. Based in Stuttgart, working with teams worldwide."
+title = "Arnaud Riess · Safety-Critical Rust Consultant"
+description = "Consulting, training and development for safety-critical and embedded Rust under ISO 26262 and IEC 61508. Based in Stuttgart, working worldwide."
 default_language = "en"
 author = "Arnaud Riess"
 

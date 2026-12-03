@@ -68,6 +68,23 @@ jobs:
           rm -f sitemap.xml robots.txt
           find . -name '*.html' -exec sed -i \
             's|<head>|<head><meta name="robots" content="noindex, nofollow">|' {} +
+      # Hidden preview of the Binding Audit specialization (branch "binding-audit"), not linked anywhere.
+      - name: Checkout binding-audit branch
+        uses: actions/checkout@v4
+        with:
+          ref: binding-audit
+          path: binding-audit-src
+      - name: Build binding-audit preview
+        env:
+          PREVIEW_DIR: preview-fa097ef96557
+        run: |
+          cd binding-audit-src
+          zola build --base-url "https://arnaudriess.dev/${PREVIEW_DIR}" \
+            --output-dir "../_site/${PREVIEW_DIR}" --force
+          cd "../_site/${PREVIEW_DIR}"
+          rm -f sitemap.xml robots.txt
+          find . -name '*.html' -exec sed -i \
+            's|<head>|<head><meta name="robots" content="noindex, nofollow">|' {} +
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3

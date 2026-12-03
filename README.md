@@ -11,15 +11,24 @@ zola build          # writes public/
 | Path | Content |
 |---|---|
 | `config.toml` | site title, description, social handles, Cal.com, Umami |
-| `content/` | text pages in Markdown (Impressum); front matter for the home and `/rust-c-interop/` pages |
+| `content/` | text pages in Markdown (Impressum, blog) |
 | `templates/index.html` | home page layout and copy |
 | `templates/` | Tera templates; `components.html` holds the `email` component |
-| `templates/ffi.html` | `/rust-c-interop/` offer page, alias `/ffi` (noindex, not in sitemap until go-live) |
 | `sass/assets/main.scss` | design system (logo colors ink `#1B1B1B` / paper `#F6F4F3`, condensed uppercase headlines), compiled to `/assets/main.css` |
-| `static/` | copied as-is: logo, favicon, `og.png`, `assets/ffi.css` (FFI-only components) |
+| `static/` | copied as-is: logo, favicon, OG image `og-1200x630.png` |
 
 ## Blog
 
 One Markdown file per post in `content/blog/`, named `YYYY-MM-DD-slug.md` (the date prefix is dropped from the URL: `/blog/slug/`). Copy `2026-11-20-hello-blog-draft.md` as a starting point. `draft = true` keeps a post out of the build; `zola serve --drafts` shows it locally. Text above `<!-- more -->` is the summary. Feed: `/blog/atom.xml`.
 
 Content files are templated: use `{{ <email /> }}` for the contact address.
+
+## Branches
+
+| Branch | Content |
+|---|---|
+| `main` | live site, deployed by `.github/workflows/pages.yml` |
+| `zola` | work branch for the general site; merge into `main` to release |
+| `binding-audit` | Rust ↔ C Binding Audit specialization (offer page, prices). Hidden preview at `/preview-fa097ef96557/`, built by `pages.yml`. Merge `zola` into it for shared changes; never rebase it. |
+
+SEO: `templates/base.html` sets title, description, canonical, Open Graph, `robots` and JSON-LD for every page type.

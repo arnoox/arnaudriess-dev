@@ -1,7 +1,8 @@
 name: Refresh hidden preview
 
-# The live site (main) also builds the zola and binding-audit branches into hidden subfolders.
-# A push here re-runs the main deployment so the preview stays current.
+# The live site (main) also builds binding-audit (and, before the Zola go-live, zola)
+# into hidden subfolders. A push here re-runs the main deployment so the preview stays current.
+# pages.yml deploys main once Zola is live; until then jekyll.yml does.
 on:
   push:
     branches: ["zola", "binding-audit"]
@@ -13,6 +14,6 @@ jobs:
   dispatch:
     runs-on: ubuntu-latest
     steps:
-      - run: gh workflow run jekyll.yml --ref main --repo "$GITHUB_REPOSITORY"
+      - run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" || gh workflow run jekyll.yml --ref main --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,10 +1,10 @@
 name: Refresh hidden preview
 
-# The live site (main) also builds this branch into a hidden subfolder.
+# The live site (main) also builds the zola and binding-audit branches into hidden subfolders.
 # A push here re-runs the main deployment so the preview stays current.
 on:
   push:
-    branches: ["zola"]
+    branches: ["zola", "binding-audit"]
 
 permissions:
   actions: write

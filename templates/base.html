@@ -84,9 +84,7 @@
   </script>
   <meta name="theme-color" content="#F6F4F3">
   <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="preload" href="{{ get_url(path='fonts/instrument-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ get_url(path='assets/main.css') }}">
   <link rel="alternate" type="application/atom+xml" title="Blog" href="{{ get_url(path='blog/atom.xml') }}">
   {%- block styles %}{% endblock styles %}

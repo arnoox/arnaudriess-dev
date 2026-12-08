@@ -22,12 +22,12 @@
 int32_t can_read(uint8_t *buf, <span class="hl">uint16_t</span> len);
 
 <span class="dim">// bindings.rs (Rust, hand-written)</span>
-extern "C" {
+unsafe extern "C" {
     fn can_read(buf: *mut u8, len: <span class="bad">usize</span>) -&gt; i32;
 }
 
 <span class="dim">$ cargo build --target thumbv7em-none-eabihf</span>
-<span class="dim">    Finished release [optimized]</span></pre>
+<span class="dim">    Finished `release` profile [optimized] target(s)</span></pre>
       </div>
       <div class="verdict"><span>✗</span><span><b>The build and the link give no warning.</b> C expects a <code>uint16_t</code>. Rust sends a <code>usize</code>. No compiler compares the two declarations.</span></div>
     </div>
@@ -39,14 +39,14 @@ extern "C" {
     <div class="head">
       <div class="eyebrow">Why Rust</div>
       <h2>What the Rust compiler finds at build time</h2>
-      <p class="lede">The Rust compiler finds memory errors and data races at build time. It does not find logic errors or wrong requirements.
-        ISO 26262 and IEC 61508 recommend methods that find errors early. The Rust compiler does a part of this work on each build.</p>
-      <div class="tags strong"><span>{{ <icon name="shield-check" /> }}IEC 61508</span><span>{{ <icon name="shield-check" /> }}ISO 26262</span><span>{{ <icon name="shield-check" /> }}IEC 62304</span></div>
+      <p class="lede">The Rust compiler catches memory errors and data races on every build. It won't catch logic errors or wrong requirements.
+          ISO 26262 and IEC 61508 both ask for methods that find errors early, and the compiler takes over part of that work.</p>
+      <div class="tags strong"><span>{{ <icon name="shield-check" /> }}IEC 61508</span><span>{{ <icon name="shield-check" /> }}ISO 26262</span></div>
     </div>
     <div class="grid3 ruled">
-      <div><span class="ico-tile">{{ <icon name="bug" /> }}</span><b>Memory errors at build time</b><p>In safe Rust, the compiler rejects use after free, double free, and data races. These errors appear before the integration test.</p></div>
-      <div><span class="ico-tile">{{ <icon name="shield-check" /> }}</span><b>No hidden runtime</b><p>Rust has no garbage collector. Safe Rust cannot cause undefined behavior if the <code>unsafe</code> code below it is sound.</p></div>
-      <div><span class="ico-tile">{{ <icon name="flask" /> }}</span><b>Tests for the function</b><p>The compiler excludes these error classes. Tests can then look at the function.</p></div>
+      <div><span class="ico-tile">{{ <icon name="bug" /> }}</span><b>Memory errors at build time</b><p>In safe Rust, the compiler rejects use-after-free, double free and data races. You find them long before the integration test.</p></div>
+      <div><span class="ico-tile">{{ <icon name="shield-check" /> }}</span><b>No hidden runtime</b><p>No garbage collector and no runtime you didn't ask for. Timing stays predictable, which matters on a microcontroller.</p></div>
+      <div><span class="ico-tile">{{ <icon name="flask" /> }}</span><b>Tests that focus on behaviour</b><p>With whole error classes ruled out, your tests can concentrate on what the system is supposed to do.</p></div>
     </div>
   </div>
 </section>
@@ -62,8 +62,7 @@ extern "C" {
       <div class="card">
         <div class="card-top"><span class="ico-tile">{{ <icon name="message" /> }}</span><span class="num">01</span></div>
         <h3>Consulting</h3>
-        <p>Rust adoption, architecture, and certification process for functional safety. For managers: an estimate of the
-          cost and the benefit of Rust for the project.</p>
+        <p>Rust adoption, architecture, and certification process for functional safety. For managers: what Rust will cost your project, and what it brings.</p>
         <a class="arrow" href="#book-a-free-call">Book a free call ⟶</a>
       </div>
       <div class="card">
@@ -92,7 +91,7 @@ extern "C" {
         From Classic/Adaptive AUTOSAR to ADAS middleware and RTOS development in C and C++, I’ve seen the good, the bad,
         and the <s>ugly</s> rusty 🦀.</p>
       <p>Today I help teams bring Rust into their safety-critical software and toolchains.
-        <strong>Industries:</strong> Automotive, MedTech, Aerospace, and beyond. Available for projects and workshops in
+        <strong>Industries:</strong> Automotive, MedTech and Aerospace. Available for projects and workshops in
         Stuttgart, Germany, and worldwide.</p>
       <div class="tags">
         <span>Rust ↔ C interop</span>

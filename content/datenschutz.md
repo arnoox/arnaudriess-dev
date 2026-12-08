@@ -29,6 +29,8 @@ Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt 
 
 Zur anonymen Statistik der Seitenaufrufe nutzt diese Website Umami Cloud. Umami setzt keine Cookies und speichert keine IP‑Adressen. Erfasst werden die aufgerufene Seite, die verweisende Seite, Browser, Betriebssystem, Gerätetyp und Land. Ein Rückschluss auf einzelne Personen ist nicht möglich.
 
+Die Daten werden in der EU‑Region von Umami Cloud gespeichert, auf Servern in Deutschland. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO ([Umami Data Processing Agreement](https://umami.is/dpa)).
+
 Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt darin, zu verstehen, welche Inhalte gelesen werden.
 
 ## 5. Schriftarten

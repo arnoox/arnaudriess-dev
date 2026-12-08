@@ -11,11 +11,11 @@ zola build          # writes public/
 | Path | Content |
 |---|---|
 | `config.toml` | site title, description, social handles, Cal.com, Umami |
-| `content/` | text pages in Markdown (Impressum, blog) |
+| `content/` | text pages in Markdown (Impressum, Datenschutz, blog) |
 | `templates/index.html` | home page layout and copy |
 | `templates/` | Tera templates; `components.html` holds the `email` component |
 | `sass/assets/main.scss` | design system (logo colors ink `#1B1B1B` / paper `#F6F4F3`, condensed uppercase headlines), compiled to `/assets/main.css` |
-| `static/` | copied as-is: logo, favicon, OG image `og-1200x630.png` |
+| `static/` | copied as-is: logo, favicon, OG image `og-1200x630.png`, self-hosted fonts |
 
 ## Blog
 
@@ -29,6 +29,6 @@ Content files are templated: use `{{ <email /> }}` for the contact address.
 |---|---|
 | `main` | live site, deployed by `.github/workflows/pages.yml` |
 | `zola` | work branch for the general site; merge into `main` to release |
-| `binding-audit` | Rust ↔ C Binding Audit specialization (offer page, prices). Hidden preview at `/preview-fa097ef96557/`, built by `pages.yml`. Merge `zola` into it for shared changes; never rebase it. |
+| `binding-audit` | Rust ↔ C Binding Audit specialization, not released yet. Built by `pages.yml` into a hidden preview; `preview.yml` refreshes it on every push. Merge `zola` into it for shared changes; never rebase it. |
 
 SEO: `templates/base.html` sets title, description, canonical, Open Graph, `robots` and JSON-LD for every page type.

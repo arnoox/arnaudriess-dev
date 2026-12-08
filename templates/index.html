@@ -124,21 +124,29 @@ extern "C" {
       </div>
     </div>
     <div class="cal-card">
+      {%- set datenschutz = get_page(path="datenschutz.md") %}
+      <div id="cal-consent" class="cal-consent">
+        <p>The booking calendar is provided by Cal.com. Loading it sends data such as your IP address to Cal.com. <a href="{{ datenschutz.permalink }}">Privacy policy</a></p>
+        <button type="button" class="btn" onclick="loadCal()">Show booking calendar</button>
+        <a href="https://cal.com/{{ config.extra.cal_com_username }}/30min" rel="noopener">or open it on cal.com</a>
+      </div>
       <div id="my-cal-inline-30min"></div>
     </div>
   </div>
 </section>
 
-<!-- Cal inline embed code begins -->
+<!-- Cal inline embed: loaded only after a click (no request to Cal.com before consent) -->
 <script type="text/javascript">
-  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-  Cal("init", "30min", {origin:"https://app.cal.com"});
-  Cal.ns["30min"]("inline", {
-    elementOrSelector:"#my-cal-inline-30min",
-    config: {"layout":"month_view","theme":"light"},
-    calLink: "{{ config.extra.cal_com_username }}/30min",
-  });
-  Cal.ns["30min"]("ui", {"hideEventTypeDetails":true,"layout":"month_view","theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#1B1B1B"}}});
+  function loadCal() {
+    document.getElementById("cal-consent").remove();
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "30min", {origin:"https://app.cal.com"});
+    Cal.ns["30min"]("inline", {
+      elementOrSelector:"#my-cal-inline-30min",
+      config: {"layout":"month_view","theme":"light"},
+      calLink: "{{ config.extra.cal_com_username }}/30min",
+    });
+    Cal.ns["30min"]("ui", {"hideEventTypeDetails":true,"layout":"month_view","theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#1B1B1B"}}});
+  }
 </script>
-<!-- Cal inline embed code ends -->
 {% endblock main %}

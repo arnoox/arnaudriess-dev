@@ -1,4 +1,5 @@
 {%- set impressum = get_page(path="impressum.md") -%}
+{%- set datenschutz = get_page(path="datenschutz.md") -%}
 <footer class="site-footer">
   <div class="wrap">
     <div class="cols">
@@ -25,6 +26,7 @@
         <h4>Legal</h4>
         <ul>
           <li><a href="{{ impressum.permalink }}">{{ impressum.title }}</a></li>
+          <li><a href="{{ datenschutz.permalink }}">{{ datenschutz.title }}</a></li>
         </ul>
       </div>
     </div>

@@ -82,7 +82,7 @@ Hardly any embedded or safety project will be Rust only. "We use Rust" says noth
 bindgen and cbindgen help, and would have prevented Bug 1. But they read the C source, never the binary. So:
 
 - **Review the generated code.** It is code like any other.
-- **Test sizes, signedness, offsets and enum values on the real target.** On the host, these tests tell you very little.
+- **Test and compare the C/Rust sizes, signedness, offsets and enum values on the real target.** On the host, these tests tell you very little.
 - **Keep `unsafe` in one thin layer** that validates every raw value and hands out safe Rust types. Everything above runs under `#![forbid(unsafe_code)]`.
 
 Rust is safe up to the last line the compiler can check. In a mixed code base, that line is your `extern` block.

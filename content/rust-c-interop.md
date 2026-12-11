@@ -6,6 +6,4 @@ aliases = ["ffi"]
 
 [extra]
 html_title = "Rust ↔ C interop: audit and evidence for Rust and C bindings"
-noindex = true
-sitemap = false
 +++

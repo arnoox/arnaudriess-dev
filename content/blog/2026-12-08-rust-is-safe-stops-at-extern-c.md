@@ -86,3 +86,5 @@ bindgen and cbindgen help, and would have prevented Bug 1. But they read the C s
 - **Keep `unsafe` in one thin layer** that validates every raw value and hands out safe Rust types. Everything above runs under `#![forbid(unsafe_code)]`.
 
 Rust is safe up to the last line the compiler can check. In a mixed code base, that line is your `extern` block.
+
+If you want a second pair of eyes on your binding: I audit Rust and C bindings at a fixed price. [See how it works](@/rust-c-interop.md).

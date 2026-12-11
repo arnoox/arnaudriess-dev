@@ -265,7 +265,7 @@
           Each function and each global variable that crosses it counts one point.
           Each constant and each enum value counts a small part of a point, because its value crosses at build time.
           Pointers and callbacks add points, because there Rust and C can disagree about ownership, lifetime and threads.
-          Types have no points of their own. They count through the functions, variables and constants that use them.</p>
+          Each struct, union and enum counts once, however many functions use it, because its layout must match on both sides.</p>
         <p>The assessment gives you a points statement with the version of the point table.
           The same code always gives the same points.</p>
       </details>

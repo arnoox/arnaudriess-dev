@@ -173,14 +173,14 @@
         <div class="eyebrow with-ico">{{ <icon name="refresh" /> }}Subscription</div>
         <h2>Re-checks and updates.</h2>
         <p class="lede">Your team fixes the findings, and I examine the fixes. Later, libraries get security updates and compilers change.
-          €{{ config.extra.prices.subscription | num_format }} per month. Cancel any time.</p>
+          It starts with the audit report. €{{ config.extra.prices.subscription | num_format }} per month. Cancel any time.</p>
       </div>
       <div>
         <ul>
           <li>Re-check of team fixes, maximum two rounds</li>
           <li>A monthly call with me, the auditor of the binding</li>
           <li>Answer in two working days or less</li>
-          <li>Review of every yellow change</li>
+          <li>Review of yellow changes, up to 5 surface points a month</li>
           <li>Alerts on compiler bugs and Rust advisories that affect the binding</li>
           <li>Binding gate kept current</li>
         </ul>
@@ -263,24 +263,11 @@
         <summary>What is a surface point?</summary>
         <p>A measure of what crosses between Rust and C. Each function and global variable counts one point.
           Constants, enum values, structs and unions add a little; pointers and callbacks add more.
-          The same code always gives the same points.</p>
-      </details>
-      <details>
-        <summary>How do I know my size before I pay?</summary>
-        <p>You do not need to know it. The assessment counts the points. You get the size and the fixed price for the audit before you decide.</p>
-      </details>
-      <details>
-        <summary>What if my binding grows during the audit?</summary>
-        <p>The fixed price covers the code counted in the assessment. If your team adds functions during the audit, I count their points and send you a fixed price for them. You decide if I audit them now or later.</p>
+          The same code always gives the same points. The assessment counts them, so you know the size and the price before you decide.</p>
       </details>
       <details>
         <summary>Do you need our whole source code?</summary>
         <p>In most cases, no. For the assessment, the crate is enough, or the headers plus the list of functions in use. If a contract stays unclear, I ask for the part of the code that decides it.</p>
-      </details>
-      <details>
-        <summary>Does this work when C calls Rust?</summary>
-        <p>Yes. For cbindgen, the risk is in the export shims: panics, null pointers, memory ownership, and the calling thread.
-          C callers get the contract written into the header.</p>
       </details>
       <details>
         <summary>Our C headers are poorly documented. Is that a problem?</summary>
@@ -291,14 +278,6 @@
         <summary>Can you audit a binding you built yourself?</summary>
         <p>Build and audit are separate work packages. My own code must pass the same checks.
           If the integrity level needs an independent review, we agree on a second reviewer before the work starts.</p>
-      </details>
-      <details>
-        <summary>What if my team fixes the findings?</summary>
-        <p>The report is yours, and your team can fix the findings. With the subscription, I re-check the fixes, up to two rounds included.</p>
-      </details>
-      <details>
-        <summary>When does the subscription start?</summary>
-        <p>With the audit report, so that I can re-check the fixes right away. Cancel any time.</p>
       </details>
     </div>
   </div>

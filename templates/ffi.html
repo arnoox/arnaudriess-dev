@@ -261,9 +261,13 @@
     <div class="faq">
       <details id="surface-points">
         <summary>What is a surface point?</summary>
-        <p>Every function that crosses the boundary between Rust and C counts one point.
-          Things where Rust and C can disagree count more: callbacks, ownership that moves across, threads, unions,
-          and functions whose contract is unclear.</p>
+        <p>A surface point measures what crosses the boundary between Rust and C.
+          Each function and each global variable that crosses it counts one point.
+          Each constant and each enum value counts a small part of a point, because its value crosses at build time.
+          Pointers and callbacks add points, because there Rust and C can disagree about ownership, lifetime and threads.
+          Types have no points of their own. They count through the functions, variables and constants that use them.</p>
+        <p>The assessment gives you a points statement with the version of the point table.
+          The same code always gives the same points.</p>
       </details>
       <details>
         <summary>How do I know my size before I pay?</summary>

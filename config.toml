@@ -1,0 +1,33 @@
+base_url = "https://arnaudriess.dev"
+title = "Arnaud Riess · Safety-Critical Rust Consultant"
+description = "Fixed-price audits of Rust ↔ C bindings, plus consulting, training and development for safety-critical Rust under ISO 26262 and IEC 61508. Based in Stuttgart, working worldwide."
+default_language = "en"
+author = "Arnaud Riess"
+
+compile_sass = true
+minify_html = false
+generate_feeds = false
+feed_filenames = ["atom.xml"]
+build_search_index = false
+
+[markdown]
+smart_punctuation = false
+github_alerts = true
+
+[markdown.highlighting]
+theme = "github-dark"
+
+[extra]
+github_username = "arnoox"
+linkedin_username = "arnaud-riess"
+cal_com_username = "arnaud-riess-dev"
+# Umami Cloud (cookie-free). Leave empty to disable.
+umami_website_id = "18d7ff10-f9cc-4511-9fd0-52bc970e3955"
+
+# Single source of truth for every price shown on the site (EUR, plain numbers).
+# Templates format them, e.g. €{{ config.extra.prices.assessment | num_format }} → €2,400.
+# Business source: Products/Binding-Audit/FFI-Boundary-Assurance-Offer.md (§2.6) in the vault.
+[extra.prices]
+assessment = 2400
+audit = { s = 5500, m = 12500, l = 27000 }
+subscription = 1200   # per month

@@ -1,0 +1,13 @@
+tab = "callback"
+file = "scheduler.h · callbacks.rs"
+code = '''
+[dim]// scheduler.h (C)[/]
+void sched_register(void (*cb)(void *ctx), void *ctx);
+
+[dim]// callbacks.rs (Rust)[/]
+extern "C" fn on_tick(ctx: *mut c_void) {
+    let st = unsafe { &mut *(ctx as *mut State) };
+    st.samples[st.idx] += 1; [bad]// may panic[/]
+}'''
+verdict_title = "A panic must not cross into C."
+verdict = "The C scheduler has no unwind tables. The callback needs `catch_unwind` or a `panic = \"abort\"` policy that the safety case covers."

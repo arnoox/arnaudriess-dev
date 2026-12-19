@@ -1,0 +1,13 @@
+tab = "enum"
+file = "mode.h · bindings.rs"
+code = '''
+[dim]// mode.h (C, v2.1 adds a value)[/]
+typedef enum { OFF = 0, ON = 1, [hl]DEGRADED = 2[/] } mode_t;
+mode_t get_mode(void);
+
+[dim]// bindings.rs (Rust, written for v2.0)[/]
+#[repr(C)]
+enum Mode { Off = 0, On = 1 }
+unsafe extern "C" { fn get_mode() -> [bad]Mode[/]; }'''
+verdict_title = "The value 2 is undefined behaviour in Rust."
+verdict = "A Rust enum must hold a declared variant. The optimizer may delete the branch you rely on."

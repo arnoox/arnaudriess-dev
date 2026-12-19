@@ -1,0 +1,16 @@
+tab = "layout"
+file = "sensor.h · bindings.rs"
+code = '''
+[dim]// sensor.h (C)[/]
+typedef struct {
+    uint8_t  id;
+    uint32_t value;
+} sensor_t;
+void sensor_push(const sensor_t *s);
+
+[dim]// bindings.rs (Rust)[/]
+[bad]// no #[repr(C)][/]
+struct Sensor { id: u8, value: u32 }
+unsafe extern "C" { fn sensor_push(s: *const Sensor); }'''
+verdict_title = "Same fields, different memory."
+verdict = "Without `#[repr(C)]` Rust may reorder and pad the fields. C reads `value` from the wrong offset."

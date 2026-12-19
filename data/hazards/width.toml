@@ -1,0 +1,18 @@
+# Hero example. Code is plain text, no HTML escaping needed.
+# Markers: [dim]…[/] comment, [hl]…[/] the C side, [bad]…[/] the faulty Rust side.
+# verdict_* fields accept inline Markdown (`code`).
+tab = "width"
+file = "can.h · bindings.rs"
+code = '''
+[dim]// can.h (C, supplier driver)[/]
+int32_t can_read(uint8_t *buf, [hl]uint16_t[/] len);
+
+[dim]// bindings.rs (Rust, hand-written)[/]
+unsafe extern "C" {
+    fn can_read(buf: *mut u8, len: [bad]usize[/]) -> i32;
+}
+
+[dim]$ cargo build --target thumbv7em-none-eabihf[/]
+[dim]    Finished `release` profile [optimized] target(s)[/]'''
+verdict_title = "The build and the link give no warning."
+verdict = "C expects a `uint16_t`. Rust sends a `usize`. No compiler compares the two declarations."

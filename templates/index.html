@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">ISO 26262 · IEC 61508</div>
+      <h1>I audit <em>Rust&nbsp;↔&nbsp;C bindings.</em></h1>
+      <p class="lede"><strong>Many functional safety and mission-critical projects add Rust to existing C code.</strong>
+        The Rust compiler does not see the C side. The C compiler does not see the Rust side.
+        I audit and write these bindings and test them on target. You get evidence for an ISO 26262 or IEC 61508 safety case. The price is fixed before each step.</p>
+      <div class="cta">
+        <a class="btn" href="{{ get_url(path='@/rust-c-interop.md') }}">Fixed-price offer</a>
+        <a class="btn ghost" href="#book-a-free-call">Book a free 30-minute call</a>
+      </div>
+      <p class="also"><a href="{{ get_url(path='@/blog/2026-12-08-rust-is-safe-stops-at-extern-c.md') }}">Blog: Rust's guarantees at the C boundary -></a></p>
+      <p class="fine">Stuttgart, Germany, and worldwide · English, Deutsch, Français</p>
+    </div>
+
+    {#- Hero examples: one file each in data/hazards/. Order = tab order. #}
+    {%- set hazards = ["width", "layout", "enum", "callback"] %}
+    <div class="diff tabbed" data-tabs>
+      <div class="top">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <div class="tabs" role="tablist" aria-label="Rust ↔ C binding hazards">
+          {%- for name in hazards %}
+          {%- set h = load_data(path="data/hazards/" ~ name ~ ".toml") %}
+          <button role="tab" id="tab-{{ name }}" aria-controls="pane-{{ name }}" aria-selected="{{ loop.first }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ h.tab }}</button>
+          {%- endfor %}
+        </div>
+      </div>
+      {%- for name in hazards %}
+      {%- set h = load_data(path="data/hazards/" ~ name ~ ".toml") %}
+
+      <div class="pane" role="tabpanel" id="pane-{{ name }}" aria-labelledby="tab-{{ name }}"{% if not loop.first %} hidden{% endif %}>
+        <div class="file">{{ h.file }}</div>
+        <div class="scroll">
+{%- set code = h.code | replace(from="&", to="&amp;") | replace(from="<", to="&lt;") | replace(from=">", to="&gt;") | replace(from="[dim]", to='<span class="dim">') | replace(from="[hl]", to='<span class="hl">') | replace(from="[bad]", to='<span class="bad">') | replace(from="[/]", to="</span>") %}
+<pre>{{ code | safe }}</pre>
+        </div>
+        <div class="verdict"><span>✗</span><span><b>{{ h.verdict_title | markdown(inline=true) | safe }}</b> {{ h.verdict | markdown(inline=true) | safe }}</span></div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-tabs]').forEach(function (box) {
+  var tabs = Array.from(box.querySelectorAll('[role=tab]'));
+  function show(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+});
+</script>
+
+<section id="rust-c-interop">
+  <div class="wrap">
+    <a class="offer" href="{{ get_url(path='@/rust-c-interop.md') }}">
+      <div class="offer-copy">
+        <div class="eyebrow">Fixed-price offer · Rust ↔ C interop</div>
+        <h3>Fixed-price audit of <em>Rust and C bindings</em></h3>
+        <p>I audit an existing binding or write a new one. Then I test it on target. The price is fixed before each step.</p>
+      </div>
+      <ol class="offer-steps" aria-label="Process">
+        <li><span>01</span>Binding Assessment</li>
+        <li><span>02</span>Audit or Build</li>
+        <li><span>03</span>Optional: fixes, tests on target, subscription</li>
+      </ol>
+      <div class="offer-foot">
+        <span class="offer-price">Start: Binding Assessment · €{{ config.extra.prices.assessment | num_format }} fixed. After it, you decide.</span>
+        <span class="offer-cta">See how it works ⟶</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="band" id="why-rust">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Why Rust</div>
+      <h2>What the Rust compiler finds at build time</h2>
+      <p class="lede">The Rust compiler catches memory errors and data races on every build. It won't catch logic errors or wrong requirements.
+          ISO 26262 and IEC 61508 both ask for methods that find errors early, and the compiler takes over part of that work.</p>
+      <div class="tags strong"><span>{{ <icon name="shield-check" /> }}IEC 61508</span><span>{{ <icon name="shield-check" /> }}ISO 26262</span></div>
+    </div>
+    <div class="grid3 ruled">
+      <div><span class="ico-tile">{{ <icon name="bug" /> }}</span><b>Memory errors at build time</b><p>In safe Rust, the compiler rejects use-after-free, double free and data races. You find them long before the integration test.</p></div>
+      <div><span class="ico-tile">{{ <icon name="shield-check" /> }}</span><b>No hidden runtime</b><p>No garbage collector and no runtime you didn't ask for. Timing stays predictable, which matters on a microcontroller.</p></div>
+      <div><span class="ico-tile">{{ <icon name="flask" /> }}</span><b>Tests that focus on behaviour</b><p>With whole error classes ruled out, your tests can concentrate on what the system is supposed to do.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">More than interop</div>
+      <h2>Other Rust work in safety projects</h2>
+      <p class="lede">My focus is the Rust and C boundary. I also do other Rust work in functional safety projects.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="card-top"><span class="ico-tile">{{ <icon name="message" /> }}</span><span class="num">01</span></div>
+        <h3>Consulting</h3>
+        <p>Rust adoption, architecture, and certification process for functional safety. For managers: what Rust will cost your project, and what it brings.</p>
+        <a class="arrow" href="#book-a-free-call">Book a free call ⟶</a>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="ico-tile">{{ <icon name="cap" /> }}</span><span class="num">02</span></div>
+        <h3>Training</h3>
+        <p>Rust workshops with exercises for embedded and safety engineers. Support for the team in the first months.</p>
+        <a class="arrow" href="#book-a-free-call">Plan a workshop ⟶</a>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="ico-tile">{{ <icon name="code" /> }}</span><span class="num">03</span></div>
+        <h3>Development</h3>
+        <p>Rust code for production, ports from C and C++ to Rust, and Rust in an existing toolchain.</p>
+        <a class="arrow" href="#book-a-free-call">Discuss a project ⟶</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <img class="photo" src="{{ get_url(path='assets/arnaud.jpg') }}" width="160" height="160" alt="Portrait of Arnaud Riess">
+    <div class="copy">
+      <div class="eyebrow">About me</div>
+      <h2>Arnaud Riess</h2>
+      <p>I’m <strong>Arnaud Riess</strong>, with 15+ years in automotive and safety-critical embedded systems (ISO 26262).
+        From Classic/Adaptive AUTOSAR to ADAS middleware and RTOS development in C and C++, I’ve seen the good, the bad,
+        and the <s>ugly</s> rusty 🦀.</p>
+      <p>Today I help teams bring Rust into their safety-critical software and toolchains.
+        <strong>Industries:</strong> Automotive, MedTech and Aerospace. Available for projects and workshops in
+        Stuttgart, Germany, and worldwide.</p>
+      <div class="tags">
+        <span>Rust ↔ C interop</span>
+        <span>Embedded Rust</span>
+        <span>AUTOSAR Classic / Adaptive</span>
+        <span>ADAS</span>
+        <span>RTOS</span>
+        <span>C / C++</span>
+        <span>Functional safety</span>
+        <span>🇬🇧 English</span>
+        <span>🇩🇪 Deutsch</span>
+        <span>🇫🇷 Français</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="book-a-free-call">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow">Contact</div>
+        <h2>Book a free call.</h2>
+        <p>30 minutes, free. Tell me about your project. Then we decide together if I can help.</p>
+      </div>
+      <div class="mail">
+        <small>Prefer to write?</small>
+        <span class="addr">{{ <email /> }}</span>
+      </div>
+    </div>
+    <div class="cal-card">
+      {%- set datenschutz = get_page(path="datenschutz.md") %}
+      <div id="cal-consent" class="cal-consent">
+        <p>The booking calendar is provided by Cal.com. Loading it sends data such as your IP address to Cal.com. <a href="{{ datenschutz.permalink }}">Privacy policy</a></p>
+        <button type="button" class="btn" onclick="loadCal()">Show booking calendar</button>
+        <a href="https://cal.com/{{ config.extra.cal_com_username }}/30min" rel="noopener">or open it on cal.com</a>
+      </div>
+      <div id="my-cal-inline-30min"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Cal inline embed: loaded only after a click (no request to Cal.com before consent) -->
+<script type="text/javascript">
+  function loadCal() {
+    document.getElementById("cal-consent").remove();
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "30min", {origin:"https://app.cal.com"});
+    Cal.ns["30min"]("inline", {
+      elementOrSelector:"#my-cal-inline-30min",
+      config: {"layout":"month_view","theme":"light"},
+      calLink: "{{ config.extra.cal_com_username }}/30min",
+    });
+    Cal.ns["30min"]("ui", {"hideEventTypeDetails":true,"layout":"month_view","theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#1B1B1B"}}});
+  }
+</script>
+{% endblock main %}
